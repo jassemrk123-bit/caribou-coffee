@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Caribou Coffee - Wild & Free</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;500;800&display=swap" rel="stylesheet">
+  
+  <style>
+    /* ===== RESET & BASE ===== */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #050201;
+      color: #fff;
+      font-family: 'Montserrat', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ===== NAVIGATION ===== */
+    nav {
+      position: fixed;
+      top: 0; width: 100%;
+      padding: 2rem 4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+      animation: fadeIn 2s ease 3s both;
+      background: rgba(5,2,1,0.8);
+      backdrop-filter: blur(10px);
+    }
+    .logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      letter-spacing: 3px;
+      color: #e8c396;
+    }
+    .links {
+      display: flex;
+      gap: 2rem;
+    }
+    .links a {
+      color: #e8c396;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: color 0.3s;
+    }
+    .links a:hover { color: #fff; }
+    .menu-btn {
+      display: none;
+      font-size: 1.8rem;
+      cursor: pointer;
+      color: #e8c396;
+    }
+
+    /* ===== HERO SECTION ===== */
+    .hero {
+      position: relative;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+      background: radial-gradient(circle at center, #1a0d09 0%, #050201 100%);
+    }
+
+    /* ===== COFFEE SPILL ANIMATION ===== */
+    .coffee-spill {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: linear-gradient(180deg, #3e2109 0%, #1a0a02 100%);
+      z-index: 10;
+      transform: translateY(-100%);
+      animation: spillDown 2s cubic-bezier(0.8, 0, 0.2, 1) forwards;
+      border-bottom-left-radius: 50% 8%;
+      border-bottom-right-radius: 50% 8%;
+    }
+    .coffee-spill::after {
+      content: '';
+      position: absolute;
+      top: -5%; left: -10%;
+      width: 120%; height: 105%;
+      background: linear-gradient(180deg, #4a2c11 0%, #2a1405 100%);
+      border-bottom-left-radius: 40% 12%;
+      border-bottom-right-radius: 40% 12%;
+      z-index: -1;
+      animation: spillDown 2.3s cubic-bezier(0.8, 0, 0.2, 1) forwards;
+    }
+
+    @keyframes spillDown {
+      0% { transform: translateY(-100%); }
+      100% { transform: translateY(0); }
+    }
+
+    .drop {
+      position: absolute;
+      background: #3e2109;
+      border-radius: 50%;
+      z-index: 15;
+      animation: dropFall 2s cubic-bezier(0.8, 0, 0.2, 1) forwards;
+    }
+    .drop1 { width: 40px; height: 40px; top: -40px; left: 20%; animation-delay: 0.2s; }
+    .drop2 { width: 25px; height: 25px; top: -25px; left: 75%; animation-delay: 0.4s; }
+    .drop3 { width: 60px; height: 60px; top: -60px; left: 45%; animation-delay: 0.1s; }
+
+    @keyframes dropFall {
+      0% { transform: translateY(0); opacity: 1; }
+      80% { opacity: 1; }
+      100% { transform: translateY(110vh); opacity: 0; }
+    }
+
+    /* ===== TEXT LAYERS (Spill Over Effect) ===== */
+    .text-wrapper {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .layer-bg {
+      position: absolute;
+      z-index: 5;
+      animation: showThenHide 2.5s forwards;
+    }
+    .layer-fg {
+      position: absolute;
+      z-index: 20;
+      opacity: 0;
+      animation: revealAfterSpill 1.5s ease 2.2s forwards;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(5rem, 15vw, 12rem);
+      line-height: 0.85;
+      color: #fcebd5;
+      text-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      margin-bottom: 1rem;
+    }
+    .title span { color: #c68b59; }
+    
+    .subtitle {
+      font-size: clamp(1rem, 2vw, 1.5rem);
+      font-weight: 300;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 2.5rem;
+      color: #e8c396;
+    }
+    
+    .cta {
+      display: inline-block;
+      padding: 1rem 3rem;
+      background: #c68b59;
+      color: #1a0a02;
+      text-decoration: none;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      border-radius: 50px;
+      transition: transform 0.3s, background 0.3s;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    }
+    .cta:hover {
+      transform: translateY(-5px);
+      background: #fcebd5;
+    }
+
+    @keyframes showThenHide {
+      0% { opacity: 0; transform: translateY(20px); }
+      15% { opacity: 1; transform: translateY(0); }
+      65% { opacity: 1; transform: translateY(0); }
+      100% { opacity: 0; transform: translateY(-20px); }
+    }
+    @keyframes revealAfterSpill {
+      0% { opacity: 0; transform: translateY(30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      0% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+
+    /* ===== STEAM & BEANS ===== */
+    .steam {
+      position: absolute;
+      bottom: 15%;
+      width: 10px;
+      height: 120px;
+      background: linear-gradient(to top, rgba(255,255,255,0.08), transparent);
+      filter: blur(5px);
+      z-index: 18;
+      animation: rise 4s infinite ease-in;
+      opacity: 0;
+    }
+    .steam1 { left: 30%; animation-delay: 3s; }
+    .steam2 { left: 50%; animation-delay: 4s; height: 160px; }
+    .steam3 { left: 70%; animation-delay: 3.5s; }
+
+    @keyframes rise {
+      0% { transform: translateY(0) scaleX(1); opacity: 0; }
+      20% { opacity: 0.6; }
+      100% { transform: translateY(-200px) scaleX(3); opacity: 0; }
+    }
+
+    .bean {
+      position: absolute;
+      width: 18px; height: 28px;
+      background: #2a1405;
+      border-radius: 50%;
+      border: 2px solid #1a0a02;
+      z-index: 25;
+      opacity: 0;
+      animation: floatBean 6s infinite ease-in-out 3s;
+    }
+    .bean::after {
+      content: '';
+      position: absolute;
+      top: 2px; left: 7px;
+      width: 2px; height: 20px;
+      background: #1a0a02;
+      border-radius: 2px;
+    }
+    .bean1 { top: 25%; left: 15%; }
+    .bean2 { top: 65%; left: 85%; animation-delay: 4s; }
+    .bean3 { top: 75%; left: 20%; animation-delay: 5s; }
+
+    @keyframes floatBean {
+      0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.8; }
+      50% { transform: translateY(-20px) rotate(20deg); opacity: 1; }
+    }
+
+    /* ===== SECTIONS COMMON ===== */
+    .section {
+      padding: 8rem 4rem;
+      position: relative;
+      z-index: 30;
+      background: #0a0402;
+    }
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3rem, 6vw, 5rem);
+      color: #fcebd5;
+      text-align: center;
+      margin-bottom: 4rem;
+      letter-spacing: 2px;
+    }
+    .section-title span { color: #c68b59; }
+
+    /* ===== ROASTS SECTION ===== */
+    .roasts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 3rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .roast-card {
+      background: linear-gradient(145deg, #1a0d09, #110805);
+      border: 1px solid #2a1405;
+      border-radius: 20px;
+      padding: 3rem 2rem;
+      text-align: center;
+      transition: transform 0.4s, box-shadow 0.4s, border-color 0.4s;
+      position: relative;
+      overflow: hidden;
+    }
+    .roast-card::before {
+      content: '';
+      position: absolute;
+      top: -50%; left: -50%;
+      width: 200%; height: 200%;
+      background: radial-gradient(circle, rgba(198,139,89,0.1) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity 0.4s;
+      pointer-events: none;
+    }
+    .roast-card:hover {
+      transform: translateY(-15px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+      border-color: #c68b59;
+    }
+    .roast-card:hover::before { opacity: 1; }
+    
+    .roast-icon { font-size: 3rem; margin-bottom: 1.5rem; }
+    .roast-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      color: #e8c396;
+      margin-bottom: 1rem;
+      letter-spacing: 1px;
+    }
+    .roast-desc {
+      font-size: 0.95rem;
+      color: #aaa;
+      line-height: 1.6;
+      margin-bottom: 2rem;
+    }
+    .roast-price {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #fcebd5;
+    }
+
+    /* ===== STORY SECTION ===== */
+    .story {
+      display: flex;
+      align-items: center;
+      gap: 5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .story-img {
+      flex: 1;
+      height: 500px;
+      background: url('https://images.unsplash.com/photo-1497935586351-b67a49e012bf?auto=format&fit=crop&q=80') center/cover;
+      border-radius: 20px;
+      position: relative;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+    }
+    .story-img::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(45deg, rgba(26,10,2,0.4), transparent);
+      border-radius: 20px;
+    }
+    .story-text { flex: 1; }
+    .story-text h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3rem;
+      color: #c68b59;
+      margin-bottom: 1.5rem;
+    }
+    .story-text p {
+      font-size: 1.1rem;
+      color: #ccc;
+      line-height: 1.8;
+      margin-bottom: 1.5rem;
+    }
+
+    /* ===== NEWSLETTER & FOOTER ===== */
+    .footer {
+      background: #050201;
+      padding: 6rem 4rem 2rem;
+      text-align: center;
+      border-top: 1px solid #1a0d09;
+    }
+    .newsletter {
+      max-width: 600px;
+      margin: 0 auto 4rem;
+    }
+    .newsletter h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.5rem;
+      color: #fcebd5;
+      margin-bottom: 1rem;
+    }
+    .newsletter p {
+      color: #aaa;
+      margin-bottom: 2rem;
+    }
+    .news-input {
+      display: flex;
+      gap: 1rem;
+    }
+    .news-input input {
+      flex: 1;
+      padding: 1rem 1.5rem;
+      border: 1px solid #2a1405;
+      background: #110805;
+      color: #fff;
+      border-radius: 50px;
+      outline: none;
+      font-family: 'Montserrat', sans-serif;
+    }
+    .news-input input:focus { border-color: #c68b59; }
+    .news-input button {
+      padding: 1rem 2rem;
+      background: #c68b59;
+      color: #1a0a02;
+      border: none;
+      border-radius: 50px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .news-input button:hover { background: #fcebd5; }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+    .footer-links a {
+      color: #e8c396;
+      text-decoration: none;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .footer-links a:hover { color: #fff; }
+    .copyright {
+      color: #555;
+      font-size: 0.8rem;
+    }
+
+    /* ===== SCROLL REVEAL ANIMATION ===== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== MOBILE RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      nav { padding: 1.5rem 2rem; }
+      .menu-btn { display: block; }
+      .links { 
+        display: none; 
+        position: absolute; 
+        top: 100%; left: 0; width: 100%; 
+        background: #0a0402; 
+        flex-direction: column; 
+        padding: 2rem; 
+        text-align: center;
+      }
+      .links.active { display: flex; }
+      .links a { margin: 1rem 0; }
+      
+      .section { padding: 5rem 2rem; }
+      .story { flex-direction: column; }
+      .story-img { width: 100%; height: 300px; }
+      .news-input { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="logo">CARIBOU</div>
+    <div class="menu-btn" id="menuBtn">☰</div>
+    <div class="links" id="navLinks">
+      <a href="#roasts">Roasts</a>
+      <a href="#story">Our Story</a>
+      <a href="#footer">Locations</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <main class="hero">
+    <!-- Coffee Spill Background -->
+    <div class="coffee-spill"></div>
+    <div class="drop drop1"></div>
+    <div class="drop drop2"></div>
+    <div class="drop drop3"></div>
+
+    <!-- Steam -->
+    <div class="steam steam1"></div>
+    <div class="steam steam2"></div>
+    <div class="steam steam3"></div>
+
+    <!-- Floating Beans -->
+    <div class="bean bean1"></div>
+    <div class="bean bean2"></div>
+    <div class="bean bean3"></div>
+
+    <!-- Text Wrapper for Spill Over Effect -->
+    <div class="text-wrapper">
+      <!-- Layer 1: Text that gets covered by coffee -->
+      <div class="layer-bg">
+        <h1 class="title">CARIBOU<br><span>COFFEE</span></h1>
+      </div>
+      
+      <!-- Layer 2: Text that emerges on top of the coffee -->
+      <div class="layer-fg">
+        <h1 class="title">CARIBOU<br><span>COFFEE</span></h1>
+        <p class="subtitle">Fuel your wild spirit.</p>
+        <a href="#roasts" class="cta">Explore Roasts</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Roasts Section -->
+  <section class="section" id="roasts">
+    <h2 class="section-title reveal">Our <span>Roasts</span></h2>
+    <div class="roasts-grid">
+      <div class="roast-card reveal">
+        <div class="roast-icon">🌲</div>
+        <h3 class="roast-name">Wilderness Blend</h3>
+        <p class="roast-desc">A bold, full-bodied medium roast with notes of dark chocolate and toasted oak. Perfect for the early explorer.</p>
+        <div class="roast-price">$14.99</div>
+      </div>
+      <div class="roast-card reveal" style="transition-delay: 0.1s;">
+        <div class="roast-icon">❄️</div>
+        <h3 class="roast-name">Arctic Light</h3>
+        <p class="roast-desc">A bright, crisp light roast with citrus and floral hints. Clean energy for those cold morning treks.</p>
+        <div class="roast-price">$16.99</div>
+      </div>
+      <div class="roast-card reveal" style="transition-delay: 0.2s;">
+        <div class="roast-icon">🔥</div>
+        <h3 class="roast-name">Tundra Dark</h3>
+        <p class="roast-desc">An intense, smoky dark roast with a velvety finish. For the nights when the fire is the only light.</p>
+        <div class="roast-price">$13.99</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Story Section -->
+  <section class="section" id="story" style="background: #050201;">
+    <div class="story">
+      <div class="story-img reveal"></div>
+      <div class="story-text reveal">
+        <h3>Born in the Wild</h3>
+        <p>We believe coffee should taste like adventure. Sourced from the highest peaks and roasted to perfection, Caribou Coffee fuels those who refuse to stay indoors.</p>
+        <p>Every bean is hand-selected to ensure the rich, untamed flavor that defines our brand. No excuses. Just pure, wild energy.</p>
+        <a href="#footer" class="cta" style="margin-top: 1rem;">Our Journey</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer / Newsletter -->
+  <footer class="footer" id="footer">
+    <div class="newsletter reveal">
+      <h3>Join the Herd</h3>
+      <p>Get 10% off your first order and exclusive access to limited roasts.</p>
+      <form class="news-input" onsubmit="event.preventDefault(); alert('Thanks for subscribing!');">
+        <input type="email" placeholder="Enter your email" required>
+        <button type="submit">Subscribe</button>
+      </form>
+    </div>
+    <div class="footer-links">
+      <a href="#">Instagram</a>
+      <a href="#">Twitter</a>
+      <a href="#">Facebook</a>
+      <a href="#">Contact</a>
+    </div>
+    <p class="copyright">© 2023 Caribou Coffee Demo. All rights reserved. (Fictional branding for demo purposes).</p>
+  </footer>
+
+  <script>
+    // Mobile Menu Toggle
+    document.getElementById('menuBtn').addEventListener('click', () => {
+      document.getElementById('navLinks').classList.toggle('active');
+    });
+
+    // Smooth close mobile menu on click
+    document.querySelectorAll('#navLinks a').forEach(link => {
+      link.addEventListener('click', () => {
+        document.getElementById('navLinks').classList.remove('active');
+      });
+    });
+
+    // Scroll Reveal Animation
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting) {
+          entry.target.classList.add('active');
+          observer.unobserve(entry.target); // Reveal only once
+        }
+      });
+    }, { threshold: 0.15 });
+    
+    reveals.forEach(r => observer.observe(r));
+  </script>
+
+</body>
+</html>
